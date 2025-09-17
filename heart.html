@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>vào lụm 50k</title>
+  <style>
+    body {
+      background-color: #ece1e1;
+      color: rgb(0, 0, 0);
+      font-family: monospace;
+      white-space: pre;
+      font-size: 18px;
+      text-align: center;
+      padding-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+<pre id="heart"></pre>
+
+<script>
+const lines = [
+  '3 thằng óc chó đã xem ',
+];
+
+let i = 0;
+const heartEl = document.getElementById('heart');
+
+function showLine() {
+  if (i < lines.length) {
+    heartEl.innerText += lines[i] + "\n";
+    i++;
+    setTimeout(showLine, 200); 
+  }
+}
+
+showLine();
+</script>
+
+</body>
+</html>
