@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin IP và thiết bị</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+        }
+        .info-box {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Thông tin IP và thiết bị của bạn</h1>
+
+    <div class="info-box" id="ip-info">
+        <p><strong>Đang tải thông tin...</strong></p>
+    </div>
+
+    <script>
+        fetch('https://ipinfo.io/json')
+            .then(response => response.json())
+            .then(data => {
+                const infoBox = document.getElementById("ip-info");
+                infoBox.innerHTML = `
+                    <p><strong>IP công cộng:</strong> ${data.ip}</p>
+                    <p><strong>Vị trí:</strong> ${data.city}, ${data.region}, ${data.country}</p>
+                    <p><strong>Thời gian khu vực:</strong> ${data.timezone}</p>
+                    <p><strong>Nhà mạng (ISP):</strong> ${data.isp}</p>
+                    <p><strong>Tổ chức:</strong> ${data.org}</p>
+                    <p><strong>Trình duyệt:</strong> ${data.user_agent}</p>
+                `;
+            })
+            .catch(error => {
+                document.getElementById("ip-info").innerHTML = `<p style="color: red;">Lỗi khi lấy thông tin: ${error}</p>`;
+            });
+    </script>
+
+</body>
+</html>
